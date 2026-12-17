@@ -57,7 +57,7 @@ print(scan.invoke({"domain": "example.com"}))
 
 | Tool | What it answers |
 | --- | --- |
-| `scan_domain`, `get_report` | The full report: SPF, DKIM, DMARC, MX, DNS health, blacklists, domain and TLS expiry, with copy-paste fix records |
+| `scan_domain`, `get_report` | The full report: SPF, DKIM, DMARC, MX, DNS health, blacklists, domain and TLS expiry, with copy-paste DMARC fix records; DNSSEC, MTA-STS and TLS-RPT are reported as set up or not |
 | `build_dmarc_upgrade`, `generate_dmarc_record`, `validate_dmarc_record` | The next safe DMARC rung for a domain, a record from scratch, or a check of one you have |
 | `count_spf_lookups`, `audit_spf_includes` | The 10-lookup budget, and who can transitively send as the domain |
 | `check_dkim_selector`, `check_record`, `check_reverse_dns`, `check_propagation` | One selector, one record, one IP, or whether a change has gone global |
