@@ -20,7 +20,7 @@ restates none of them.
 pip install langchain-dnsdoctor
 ```
 
-Python 3.10+, `langchain-core` 1.x. No API key is needed for the twenty anonymous tools.
+Python 3.10+, `langchain-core` 1.x. No API key is needed for the twenty-one anonymous tools.
 
 ## Use
 
@@ -40,9 +40,9 @@ agent.invoke({"messages": [{"role": "user", "content": "Is example.com spoofable
 `toolkit.instructions` is the hosted server's own guidance and belongs in the system prompt:
 present records verbatim, a `temperror` status is transient and not a failure,
 `not_registered: true` is not health, SPF is diagnose-only, a human approves every DNS
-change. Two tool descriptions are longer than OpenAI's 1024-character limit for function
-descriptions; those are cut at a sentence boundary on the tool and carried in full in the
-instructions.
+change. A tool description longer than OpenAI's 1024-character limit for function
+descriptions is cut at a sentence boundary on the tool and carried in full in the
+instructions; none is that long today.
 
 A subset, or a single tool:
 
@@ -72,6 +72,8 @@ print(scan.invoke({"domain": "example.com"}))
 | `add_monitored_domain`, `check_domain_verification`, `get_domain_records` | Add a domain to the account's monitoring and read the records it still needs; need `DNSDOCTOR_API_TOKEN` |
 | `list_email_tests` | The account's recent email tests, newest first; needs `DNSDOCTOR_API_TOKEN` |
 | `list_my_domains` | Every domain on the account with its state and next step; needs `DNSDOCTOR_API_TOKEN` |
+| `review_senders` | Who sends as one monitored domain, already sorted; needs `DNSDOCTOR_API_TOKEN` |
+| `mark_senders`, `close_alerts` | Change something only in an app the owner connected and allowed; for an API token they answer that nothing was changed |
 | `check_domain_names` | Which of 1-50 candidate names the registry already holds (registered / not registered / unknown); premium status is not checked |
 | `watch_record_change` | Reads one record and, on wait or edit, starts a free 48-hour watch that emails the token's account once when the change is finished; needs `DNSDOCTOR_API_TOKEN` |
 
@@ -79,7 +81,7 @@ print(scan.invoke({"domain": "example.com"}))
 
 | Variable | Effect |
 | --- | --- |
-| `DNSDOCTOR_API_TOKEN` | Optional bearer token. Raises the anonymous rate limit and unlocks the eight account tools. Never prompted for. |
+| `DNSDOCTOR_API_TOKEN` | Optional bearer token. Raises the anonymous rate limit and unlocks the account tools. Never prompted for. |
 | `DNSDOCTOR_API_BASE` | Override the API origin (default `https://dnsdoctor.dev`). |
 
 Past the free per-caller allowance the API answers `402` with an [x402](https://x402.org)

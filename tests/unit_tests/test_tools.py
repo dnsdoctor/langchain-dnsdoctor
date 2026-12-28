@@ -14,7 +14,7 @@ from langchain_dnsdoctor import (
     dnsdoctor_instructions,
     dnsdoctor_tools,
 )
-from langchain_dnsdoctor.tools import ROUTES, TOOL_DEFINITIONS
+from langchain_dnsdoctor.tools import ROUTES, TOOL_DEFINITIONS, _fit
 
 SENTINEL = {"domain": "example.com", "fix_record": "v=DMARC1; p=quarantine; np=reject"}
 
@@ -27,7 +27,7 @@ def test_every_fixture_tool_is_built_and_routed() -> None:
     names = [tool.name for tool in dnsdoctor_tools()]
     assert names == [entry["name"] for entry in TOOL_DEFINITIONS]
     assert set(names) == set(ROUTES)
-    assert len(names) == 30
+    assert len(names) == 33
 
 
 def test_unknown_name_is_refused() -> None:
@@ -96,8 +96,11 @@ def test_a_transient_failure_is_text_the_model_reads_not_a_crash() -> None:
 
 def test_descriptions_fit_the_openai_cap_and_lose_nothing() -> None:
     by_name = {entry["name"]: entry["description"] for entry in TOOL_DEFINITIONS}
+    # No fixture description is over the cap since the descriptions were trimmed, so
+    # the cut itself is checked on a made-up one; the loop still covers a later long one.
+    cut = _fit("One sentence. " * 100)
+    assert len(cut) <= DESCRIPTION_CAP and cut.endswith(".")
     long_ones = [name for name, text in by_name.items() if len(text) > DESCRIPTION_CAP]
-    assert long_ones, "the cap is untested until a fixture description exceeds it"
     instructions = dnsdoctor_instructions()
     for tool in dnsdoctor_tools():
         full = by_name[tool.name]
@@ -113,4 +116,4 @@ def test_toolkit_exposes_tools_and_instructions() -> None:
     kit = DnsDoctorToolkit(tools=["check_record", "scan_domain"])
     assert [t.name for t in kit.get_tools()] == ["check_record", "scan_domain"]
     assert "PRESENT ANY RETURNED RECORD VERBATIM" in kit.instructions
-    assert len(DnsDoctorToolkit().get_tools()) == 30
+    assert len(DnsDoctorToolkit().get_tools()) == 33

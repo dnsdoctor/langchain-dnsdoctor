@@ -47,6 +47,10 @@
     "kind": "json",
     "path": "/api/tools/reverse-dns-check"
   },
+  "close_alerts": {
+    "kind": "json",
+    "path": "/api/v1/alerts/close"
+  },
   "count_spf_lookups": {
     "kind": "json",
     "path": "/api/tools/spf-count"
@@ -94,10 +98,18 @@
     "kind": "json",
     "path": "/api/tools/whois"
   },
+  "mark_senders": {
+    "kind": "json",
+    "path": "/api/v1/senders/mark"
+  },
   "parse_dmarc_report": {
     "kind": "upload",
     "path": "/api/tools/dmarc-report-parse",
     "field": "file"
+  },
+  "review_senders": {
+    "kind": "query",
+    "path": "/api/v1/senders"
   },
   "scan_domain": {
     "kind": "json",
